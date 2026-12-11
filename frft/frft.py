@@ -61,6 +61,7 @@ def frft_matrix(N, a, device="cpu"):
     V, k = _hermite_like_eigvecs(N, torch.device(device))
     a = torch.as_tensor(a, dtype=torch.float64, device=V.device)
     phase = torch.exp(-0.5j * math.pi * a * k)
+    V = V.to(torch.complex128)
     return (V * phase) @ V.T
 
 
